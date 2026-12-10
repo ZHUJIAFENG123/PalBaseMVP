@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1de2a88bd84af2149a05ab4e789faa47, type: 3}
+  m_Name: Species_Lumber
+  m_EditorClassIdentifier: 
+  speciesId: lumber_beast
+  displayName: "\u6728\u6728\u517D"
+  bodyColor: {r: 0.45, g: 0.72, b: 0.35, a: 1}
+  accentColor: {r: 0.9, g: 0.95, b: 0.7, a: 1}
+  bodyWidth: 0.72
+  bodyHeight: 0.6
+  moveSpeed: 3.4
+  maxHunger: 100
+  maxSanity: 100
+  workAdaptabilities:
+  - workType: 1
+    level: 3
+  - workType: 4
+    level: 1
+  - workType: 5
+    level: 1
+  description: "\u5929\u751F\u4F1A\u780D\u6811\uFF0C\u770B\u5230\u6811\u5C31\u8D70\u4E0D\u52A8\u8DEF\u3002"

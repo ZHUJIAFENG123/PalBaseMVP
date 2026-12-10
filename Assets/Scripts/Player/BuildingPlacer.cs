@@ -3,6 +3,7 @@ using UnityEngine;
 using PalBaseMVP.Base;
 using PalBaseMVP.Core;
 using PalBaseMVP.Data;
+using PalBaseMVP.Pal;
 
 namespace PalBaseMVP.Player
 {

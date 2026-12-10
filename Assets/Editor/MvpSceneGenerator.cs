@@ -187,11 +187,11 @@ namespace PalBaseMVP.EditorTools
                 so.maxHunger = 100f;
                 so.maxSanity = 100f;
                 so.description = "天生会砍树，看到树就走不动路。";
-                so.workAdaptabilities = new List<PalSpeciesSO.WorkAdaptability>
+                so.workAdaptabilities = new List<WorkAdaptability>
                 {
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Lumber, 3),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Hauling, 1),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Planting, 1)
+                    new WorkAdaptability(WorkType.Lumber, 3),
+                    new WorkAdaptability(WorkType.Hauling, 1),
+                    new WorkAdaptability(WorkType.Planting, 1)
                 };
             });
 
@@ -205,10 +205,10 @@ namespace PalBaseMVP.EditorTools
                 so.bodyHeight = 0.55f;
                 so.moveSpeed = 3.1f;
                 so.description = "一锤子下去石头就碎了，就是走得慢。";
-                so.workAdaptabilities = new List<PalSpeciesSO.WorkAdaptability>
+                so.workAdaptabilities = new List<WorkAdaptability>
                 {
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Mining, 3),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Hauling, 1)
+                    new WorkAdaptability(WorkType.Mining, 3),
+                    new WorkAdaptability(WorkType.Hauling, 1)
                 };
             });
 
@@ -222,11 +222,11 @@ namespace PalBaseMVP.EditorTools
                 so.bodyHeight = 0.58f;
                 so.moveSpeed = 3.6f;
                 so.description = "手特别巧，什么都能上手搓两下。";
-                so.workAdaptabilities = new List<PalSpeciesSO.WorkAdaptability>
+                so.workAdaptabilities = new List<WorkAdaptability>
                 {
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Handiwork, 3),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Hauling, 1),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Kindling, 1)
+                    new WorkAdaptability(WorkType.Handiwork, 3),
+                    new WorkAdaptability(WorkType.Hauling, 1),
+                    new WorkAdaptability(WorkType.Kindling, 1)
                 };
             });
 
@@ -240,10 +240,10 @@ namespace PalBaseMVP.EditorTools
                 so.bodyHeight = 0.52f;
                 so.moveSpeed = 4.2f;
                 so.description = "腿长就是好，仓库全靠它填满。";
-                so.workAdaptabilities = new List<PalSpeciesSO.WorkAdaptability>
+                so.workAdaptabilities = new List<WorkAdaptability>
                 {
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Hauling, 3),
-                    new PalSpeciesSO.WorkAdaptability(WorkType.Lumber, 1)
+                    new WorkAdaptability(WorkType.Hauling, 3),
+                    new WorkAdaptability(WorkType.Lumber, 1)
                 };
             });
 
@@ -608,7 +608,7 @@ namespace PalBaseMVP.EditorTools
             building.Initialize(recipe, terminal, complete);
 
             // 编辑器里把材质落成资源，不然场景一保存颜色就丢了
-            string suffix = buildingIdSuffix++;
+            string suffix = (buildingIdSuffix++).ToString();
             var body = FindChild(go.transform, "Body");
             if (body != null) ApplyMaterialAsset(body.gameObject, "M_" + recipe.buildingId + "_" + suffix, recipe.bodyColor);
 

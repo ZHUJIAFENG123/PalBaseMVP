@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a872ff0289787924d911084d8d5d6894, type: 3}
+  m_Name: Recipe_FeedBox
+  m_EditorClassIdentifier: 
+  buildingId: feed_box
+  displayName: "\u9972\u6599\u7BB1"
+  category: 2
+  description: "\u5B58\u6D46\u679C\u7684\u5730\u65B9\u3002\u5E15\u9C81\u997F\u4E86\u4F1A\u81EA\u5DF1\u8DD1\u6765\u5403\u3002"
+  buildCost:
+  - type: 0
+    amount: 5
+  - type: 2
+    amount: 5
+  buildWorkAmount: 8
+  workType: 3
+  footprint: {x: 1.5, y: 1.1, z: 1.5}
+  workSlotCount: 1
+  slotRadius: 1.3
+  producesResources: 0
+  producedResource: 0
+  producedAmount: 2
+  produceDuration: 6
+  isStorage: 0
+  isFeedBox: 1
+  isBed: 0
+  isTerminal: 0
+  storageCapacity: 200
+  bodyColor: {r: 0.85, g: 0.45, b: 0.38, a: 1}
+  accentColor: {r: 1, g: 0.85, b: 0.7, a: 1}
+  playerBuildable: 1

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a872ff0289787924d911084d8d5d6894, type: 3}
+  m_Name: Recipe_StorageChest
+  m_EditorClassIdentifier: 
+  buildingId: storage_chest
+  displayName: "\u50A8\u7269\u7BB1"
+  category: 2
+  description: "\u57FA\u5730\u5171\u4EAB\u4ED3\u5E93\u3002\u653E\u5728\u636E\u70B9\u8303\u56F4\u5185\u7684\u7BB1\u5B50\u4F1A\u81EA\u52A8\u4E92\u901A\u3002"
+  buildCost:
+  - type: 0
+    amount: 10
+  buildWorkAmount: 8
+  workType: 3
+  footprint: {x: 1.5, y: 1.3, z: 1.5}
+  workSlotCount: 1
+  slotRadius: 1.3
+  producesResources: 0
+  producedResource: 0
+  producedAmount: 2
+  produceDuration: 6
+  isStorage: 1
+  isFeedBox: 0
+  isBed: 0
+  isTerminal: 0
+  storageCapacity: 400
+  bodyColor: {r: 0.62, g: 0.44, b: 0.24, a: 1}
+  accentColor: {r: 0.9, g: 0.8, b: 0.55, a: 1}
+  playerBuildable: 1

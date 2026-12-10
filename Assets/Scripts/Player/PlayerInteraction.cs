@@ -1,6 +1,7 @@
 using UnityEngine;
 using PalBaseMVP.Base;
 using PalBaseMVP.Data;
+using PalBaseMVP.Pal;
 using PalBaseMVP.Storage;
 
 namespace PalBaseMVP.Player

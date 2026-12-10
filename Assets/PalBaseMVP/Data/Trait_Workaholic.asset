@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7caef4e097173714eb17da25d33c9aaa, type: 3}
+  m_Name: Trait_Workaholic
+  m_EditorClassIdentifier: 
+  traitId: workaholic
+  displayName: "\u793E\u755C"
+  workSpeedMultiplier: 1.2
+  moveSpeedMultiplier: 1
+  hungerDrainMultiplier: 0.85
+  sanityDrainMultiplier: 1.35
+  labelColor: {r: 1, g: 0.72, b: 0.3, a: 1}
+  isNegative: 0
+  description: "\u5403\u5F97\u5C11\u5E72\u5F97\u591A\uFF0C\u4F46 SAN \u6389\u5F97\u5FEB\u3002"
