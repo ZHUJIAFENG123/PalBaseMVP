@@ -14,23 +14,48 @@
 | 引擎 | Unity **2022.3 LTS**（2022.3.22f1 建的项目，2022.3.x 任意小版本都能开） |
 | 渲染管线 | Built-in RP 即可（材质走 `MaterialLibrary.FindBestShader()`，装了 URP 会自动用 URP Lit） |
 | 输入 | **旧版 Input Manager**（`Input.GetAxis` / `KeyCode`） |
-| 额外包 | 无。**不需要** AI Navigation 包，导航是运行时用 `NavMeshBuilder` 自己烘的 |
+| 额外包 | `com.unity.ai.navigation` 已写进 `Packages/manifest.json`（打开工程自动装）。运行时代码**不需要**它，导航是运行时用 `NavMeshBuilder` 自己烘的 |
 
-> **必看配置**：`Project Settings → Player → Active Input Handling` 必须是 **Both** 或 **Input Manager (Old)**。
-> 选成 Input System Package (New) 的话所有按键都没反应。
+> **输入设置已经配好**：`ProjectSettings/ProjectSettings.asset` 里 `activeInputHandler: 0`（Input Manager / Old），打开工程就是对的，**不用手动改**。
+> 只有你自己要接新版 Input System 时才需要改成 Both（2）。
 
 ---
 
-## 跑起来
+## 一键试玩（推荐）
 
-**方式 A（推荐，最稳）**
+根目录的 **`一键试玩.bat`** 双击就行：
+
+1. 如果 `Builds\PalBaseMVP.exe` 已经打好了 → 直接启动游戏。
+2. 没打过 → 自动在 `E:\Unity`、`D:\Unity`、`C:\Program Files\Unity\Hub\Editor` 等位置找 `Unity.exe`，用 batchmode 跑一遍 `AutoBuildPlayable.BuildWindows64`（生成场景 → 写 Build Settings → 打包），打完自动启动。
+3. 找不到 Unity → 会提示你装 Unity Hub + Unity 2022.3 LTS（勾 Windows Build Support）。
+
+**第一次会慢**：Unity 要导入工程、编译脚本、解析包，一般 3～10 分钟，窗口别关。
+全程日志在 `Builds\build.log`，打失败的时候 bat 会自动把日志最后 40 行打出来。
+
+手动打包等价于：
+
+```bat
+Unity.exe -batchmode -nographics -quit -accept-apiupdate ^
+  -projectPath "<本仓库根目录>" -buildTarget Win64 ^
+  -executeMethod PalBaseMVP.EditorTools.AutoBuildPlayable.BuildWindows64 ^
+  -logFile "Builds\build.log"
+```
+
+编辑器里也能用：`Tools → PalBaseMVP → 打包 Windows 试玩版`（打完不退出编辑器）。
+命令行入口参数：`PalBaseMVP.EditorTools.AutoBuildPlayable.BuildWindows64`，成功退出码 0、失败 1。
+
+---
+
+## 在编辑器里跑
+
+**方式 A（最稳）**
 1. Unity Hub 新建一个 **3D (Built-in)** 工程，随便叫什么。
 2. 把本仓库的 `Assets/` 整个复制进新工程（覆盖同名目录）。
 3. 菜单栏 `Tools → PalBaseMVP → 生成沙盒场景`。
 4. 点 Play。
 
 **方式 B（直接开这个文件夹）**
-Unity Hub → Add project from disk → 选本仓库根目录。仓库带着 `ProjectSettings/ProjectVersion.txt`，Hub 能识别；Unity 打开时会用默认值补齐其余设置。第一次打开可能提示版本不一致，选继续即可。
+Unity Hub → Add project from disk → 选本仓库根目录。仓库自带 `Packages/manifest.json` 和 `ProjectSettings/ProjectVersion.txt`，Hub 能识别、包会自动拉齐；Unity 打开时会用默认值补齐其余设置。第一次打开可能提示版本不一致，选继续即可。
 
 生成器做的事：建 `Assets/PalBaseMVP/Data/` 下的配方 / 种族 / 词条资产和材质，然后生成 `Assets/Scenes/Sandbox.unity`（同时写进 Build Settings）。
 **数据资产已存在时不会覆盖**，你手工调过的数值不会被冲掉；想重来就把 `Assets/PalBaseMVP/Data` 删掉再生成一次。

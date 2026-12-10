@@ -33,10 +33,13 @@ namespace PalBaseMVP.EditorTools
         // 菜单入口
         // ------------------------------------------------------------------
 
+        /// <summary>生成出来的沙盒场景路径，供打包脚本引用。</summary>
+        public const string SandboxScenePath = ScenePath;
+
         [MenuItem(MenuRoot + "生成沙盒场景 (Generate Sandbox Scene)", false, 1)]
         public static void GenerateSandboxScene()
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             buildingIdSuffix = 0;
 
@@ -69,22 +72,33 @@ namespace PalBaseMVP.EditorTools
             RegisterSceneInBuildSettings();
 
             Debug.Log("[PalBaseMVP] 沙盒场景已生成：" + ScenePath);
-            EditorUtility.DisplayDialog(
-                "PalBaseMVP",
-                "沙盒场景生成完成：\n" + ScenePath + "\n\n直接点 Play 就能玩。\n" +
-                "第一次运行前请确认 Project Settings → Player → Active Input Handling 为 Both 或 Input Manager (Old)。",
-                "好");
+            if (!Application.isBatchMode)
+            {
+                EditorUtility.DisplayDialog(
+                    "PalBaseMVP",
+                    "沙盒场景生成完成：\n" + ScenePath + "\n\n直接点 Play 就能玩。\n" +
+                    "第一次运行前请确认 Project Settings → Player → Active Input Handling 为 Both 或 Input Manager (Old)。",
+                    "好");
+            }
+        }
+
+        /// <summary>
+        /// 非交互入口：给 -batchmode -executeMethod 用。不弹任何对话框，跑完直接返回。
+        /// </summary>
+        public static void GenerateSandboxSceneBatch()
+        {
+            GenerateSandboxScene();
         }
 
         [MenuItem(MenuRoot + "打开沙盒场景 (Open Sandbox Scene)", false, 2)]
         public static void OpenSandboxScene()
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             var asset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
             if (asset == null)
             {
-                EditorUtility.DisplayDialog("PalBaseMVP", "还没生成场景，先跑一次「生成沙盒场景」。", "好");
+                if (!Application.isBatchMode) EditorUtility.DisplayDialog("PalBaseMVP", "还没生成场景，先跑一次「生成沙盒场景」。", "好");
                 return;
             }
 
